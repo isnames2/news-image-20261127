@@ -289,17 +289,18 @@ def draw_pictogram(cv, kind, x, y, w, h, accent):
         cv.circle(cx, y + 96, 16, INK)
         cv.text_centered(cx, y + 89, 2, WHITE, "EU")
     elif kind == "drone":
-        cv.line(cx - 34, y + 84, cx + 34, y + 84, GREY)
-        cv.line(cx - 34, y + 116, cx + 34, y + 116, GREY)
-        cv.line(cx - 34, y + 84, cx - 34, y + 116, GREY)
-        cv.line(cx + 34, y + 84, cx + 34, y + 116, GREY)
+        cv.rect(cx - 36, y + 82, 72, 4, DARKGREY)
+        cv.rect(cx - 36, y + 114, 72, 4, DARKGREY)
+        cv.rect(cx - 36, y + 82, 4, 36, DARKGREY)
+        cv.rect(cx + 32, y + 82, 4, 36, DARKGREY)
         for rx, ry in ((cx - 34, y + 84), (cx + 34, y + 84),
                        (cx - 34, y + 116), (cx + 34, y + 116)):
-            cv.ellipse(rx, ry, 16, 4, DARKGREY)
-        cv.rect(cx - 18, y + 92, 36, 16, INK)
-        cv.circle(cx, y + 100, 4, FLAME)
-        cv.line(cx, y + 108, cx, y + 128, GREY)
-        cv.circle(cx, y + 132, 5, GREY)
+            cv.ellipse(rx, ry, 18, 5, DARKGREY)
+            cv.ellipse(rx, ry, 12, 3, GREY)
+        cv.rect(cx - 20, y + 90, 40, 20, INK)
+        cv.circle(cx, y + 100, 5, FLAME)
+        cv.line(cx, y + 110, cx, y + 130, GREY)
+        cv.circle(cx, y + 134, 6, GREY)
     elif kind == "virus":
         for k in range(10):
             a = math.radians(k * 36)
